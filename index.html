@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farrago - El Camino del Escriba</title>
+    
+    <!-- Fuentes -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/opendyslexic" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- PANTALLA DE CARGA GLOBAL -->
+    <div id="pantalla-carga" class="oculto-carga">
+        <span class="texto-carga">CARGANDO REINO...</span>
+    </div>
+
+    <!-- Entorno Generado (Fondo) -->
+    <div class="cielo-animado"></div>
+    <div class="nube nube-1"></div>
+    <div class="nube nube-2"></div>
+    <div class="nube nube-3"></div>
+
+    <!-- Casa y Suelo -->
+    <div class="casa-madera">
+        <div class="techo"></div>
+        <div class="pared">
+            <div class="ventana"></div>
+            <div class="puerta"></div>
+        </div>
+    </div>
+    <div class="suelo-pixelado"></div>
+
+    <!-- Menú Principal -->
+    <section id="pantalla-inicio" class="pantalla activa pixel-art-menu">
+        <div class="menu-principal">
+            <!-- Tu logo de Farrago -->
+            <img src="img/farrago.png" alt="Farrago Logo" class="logo-farrago">
+            
+            <!-- Subtítulo -->
+            <h2 class="subtitulo-juego">EL CAMINO DEL ESCRIBA</h2>
+            
+            <!-- Botones interactivos con cursor -->
+            <div class="grupo-botones">
+                <!-- Aquí ya apunta a 'mapa.html' -->
+                <button class="btn-pixel" onclick="cambiarPagina('mapa.html')">
+                    <span class="cursor">▷</span> Jugar
+                </button>
+                <button class="btn-pixel" onclick="abrirOpciones()">
+                    <span class="cursor">▷</span> Opciones
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de Opciones de Accesibilidad -->
+    <div id="modal-opciones" class="modal oculta">
+        <div class="modal-contenido pixel-art-borde">
+            <h2 class="titulo-opciones">OPCIONES</h2>
+            
+            <div class="opciones-grid-accesibilidad">
+                <div class="opcion-grupo">
+                    <label>Fondo:</label>
+                    <select id="select-tema" class="select-pixel">
+                        <option value="tema-pergamino">Pergamino</option>
+                        <option value="tema-crema">Crema Suave</option>
+                        <option value="tema-oscuro">Modo Oscuro</option>
+                    </select>
+                </div>
+
+                <div class="opcion-grupo">
+                    <label>Fuente:</label>
+                    <select id="select-fuente" class="select-pixel">
+                        <option value="fuente-estandar">Lexend</option>
+                        <option value="fuente-dyslexic">OpenDyslexic</option>
+                        <option value="fuente-comic">Comic Sans</option>
+                    </select>
+                </div>
+
+                <div class="opcion-grupo">
+                    <label>Tamaño Letra:</label>
+                    <div class="botones-toggle">
+                        <button id="btn-texto-normal" class="btn-pixel-pequeno activo">Normal</button>
+                        <button id="btn-texto-grande" class="btn-pixel-pequeno">Grande</button>
+                    </div>
+                </div>
+
+                <div class="opcion-grupo switch-grupo">
+                    <label for="toggle-espaciado">Espaciado Amplio</label>
+                    <input type="checkbox" id="toggle-espaciado" class="pixel-checkbox">
+                </div>
+
+                <div class="opcion-grupo switch-grupo">
+                    <label for="toggle-voz">Lector de Voz</label>
+                    <input type="checkbox" id="toggle-voz" class="pixel-checkbox" checked>
+                </div>
+
+                <div class="opcion-grupo switch-grupo">
+                    <label for="toggle-animaciones">Animaciones</label>
+                    <input type="checkbox" id="toggle-animaciones" class="pixel-checkbox" checked>
+                </div>
+            </div>
+
+            <button id="btn-cerrar-opciones" class="btn-pixel mt-20">
+                <span class="cursor">▷</span> CERRAR
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal de Bienvenida (Registro Inicial) -->
+    <div id="modal-bienvenida" class="modal oculta" style="z-index: 20;">
+        <div class="modal-contenido pixel-art-borde">
+            <h2 class="titulo-opciones">NUEVO ESCRIBA</h2>
+            
+            <div class="formulario-pixel">
+                <div class="form-grupo">
+                    <label for="input-nombre-real">Tu Nombre Real:</label>
+                    <input type="text" id="input-nombre-real" class="input-pixel" placeholder="Escribe tu nombre">
+                </div>
+                
+                <div class="form-grupo">
+                    <label for="input-edad">Edad:</label>
+                    <input type="number" id="input-edad" class="input-pixel" min="1" max="99" placeholder="Tu edad">
+                </div>
+                
+                <div class="form-grupo">
+                    <label>Género:</label>
+                    <div class="radio-grupo">
+                        <label><input type="radio" name="genero" value="Masculino" class="pixel-checkbox" checked> Masculino</label>
+                        <label><input type="radio" name="genero" value="Femenino" class="pixel-checkbox"> Femenino</label>
+                        <label><input type="radio" name="genero" value="Otro" class="pixel-checkbox"> Otro</label>
+                    </div>
+                </div>
+
+                <div class="contenedor-preview-personaje">
+                    <p>Tu personaje será:</p>
+                    <div class="marco-preview">
+                        <img id="preview-img" src="img/personajes/miku.png" alt="Personaje">
+                    </div>
+                </div>
+                
+                <div class="form-grupo">
+                    <label for="input-personaje">Nombre del Personaje:</label>
+                    <div class="input-con-boton">
+                        <input type="text" id="input-personaje" class="input-pixel" placeholder="Ej. Arthur">
+                        <button id="btn-dado" class="btn-pixel-pequeno" title="Generar nombre aleatorio">🎲</button>
+                    </div>
+                </div>
+
+                <p id="error-form" class="mensaje-error oculta">Por favor, completa todos los campos.</p>
+                
+                <button id="btn-guardar-perfil" class="btn-pixel mt-20">
+                    <span class="cursor">▷</span> FORJAR DESTINO
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts de Transiciones y Lógica -->
+    <script src="transiciones.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo 5 - El Castillo Final</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="mundo5.css">
+</head>
+<body class="fondo-castillo">
+    <!-- PANTALLA DE CARGA -->
+    <div id="pantalla-carga">
+        <span class="texto-carga">ABRIENDO LAS PUERTAS DEL CASTILLO...</span>
+    </div>
+
+    <div class="pantalla-juego-scroll">
+        
+        <!-- BARRA SUPERIOR (HUD) -->
+        <header class="hud-unificado pixel-art-borde">
+            <div class="hud-seccion hud-izquierda">
+                <button class="btn-pixel-pequeno" onclick="cambiarPagina('../../mapa.html')">Volver</button>
+                <div class="info-jugador">
+                    <span id="hud-personaje" class="texto-destacado">Personaje</span>
+                    <span id="hud-real" class="texto-claro">Jugador: ---</span>
+                </div>
+            </div>
+
+            <div class="hud-seccion hud-centro">
+                <h1 class="titulo-nivel" style="color: #f1c40f;">El Castillo Final</h1>
+            </div>
+
+            <div class="hud-seccion hud-derecha">
+                <div class="estadistica" title="Monedas ganadas">
+                    <span id="monedas-nivel">0</span> 🪙
+                </div>
+                <div class="estadistica" title="Valoración promedio">
+                    <span id="estrellas-nivel">0.0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ÁREA DEL DESAFÍO -->
+        <main class="area-desafio-vertical">
+            
+            <!-- FILA 1: Avatar e Historia -->
+            <div class="fila-superior">
+                <div class="panel-avatar pixel-art-borde">
+                    <img src="../../img/personajes/miku.png" alt="Avatar Caminando" class="avatar-caminando">
+                </div>
+                <div class="panel-prologo pixel-art-borde">
+                    <div class="contenido-prologo">
+                        <p>¡Has llegado ante el Rey! Como última prueba de tu sabiduría, debes descifrar los mensajes reales. Ordena las palabras de los pergaminos para formar oraciones con sentido...</p>
+                        <button id="btn-iniciar-reto" class="btn-pixel-destacado">▷ Aceptar el Desafío Real</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FILA 2: Oración en Construcción -->
+            <div class="fila-central bloqueado">
+                <div class="panel-oracion pixel-art-borde">
+                    <span class="etiqueta-corona">👑 Mensaje Real:</span>
+                    <div id="contenedor-oracion" class="caja-oracion">
+                        <!-- Las palabras irán apareciendo aquí -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- FILA 3: Palabras Desordenadas y Reloj -->
+            <div class="fila-inferior bloqueado">
+                <div class="panel-banco-palabras">
+                    <!-- Los botones con palabras se generan desde JS -->
+                </div>
+                <div class="panel-reloj pixel-art-borde">
+                    <span class="icono-reloj">⏱️</span>
+                    <span id="temporizador">00.00s</span>
+                </div>
+            </div>
+
+            <!-- Zona de Calificación -->
+            <div id="zona-calificacion" class="oculta pixel-art-borde">
+                <h2 class="mensaje-exito" style="color: #f1c40f;">¡Mensaje Descifrado!</h2>
+                <p class="recompensa-texto" style="color: #fdf5e6;">El Rey te otorga <span id="monedas-ganadas" class="texto-destacado">0</span> 🪙 de su tesoro.</p>
+
+                <div class="caja-rating">
+                    <p class="instruccion-rating">¿Qué tan difícil fue descifrarlo?</p>
+                    <div class="estrellas-rating">
+                        <button class="btn-estrella" data-valor="1"><span class="emoji">😴</span><span class="texto-dificultad">muy fácil</span></button>
+                        <button class="btn-estrella" data-valor="2"><span class="emoji">🥱</span><span class="texto-dificultad">fácil</span></button>
+                        <button class="btn-estrella" data-valor="3"><span class="emoji">😊</span><span class="texto-dificultad">bueno</span></button>
+                        <button class="btn-estrella" data-valor="4"><span class="emoji">💀</span><span class="texto-dificultad">difícil</span></button>
+                        <button class="btn-estrella" data-valor="5"><span class="emoji">😈</span><span class="texto-dificultad">muy difícil</span></button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../../transiciones.js"></script>
+    <script src="mundo5.js"></script>
+</body>
+</html>

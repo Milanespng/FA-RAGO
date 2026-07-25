@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo 1 - El Bosque de las Palabras</title>
+    <!-- Fuentes -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Global (Sube dos carpetas) -->
+    <link rel="stylesheet" href="../../style.css">
+    <!-- CSS Exclusivo del Mundo 1 (Misma carpeta) -->
+    <link rel="stylesheet" href="mundo1.css">
+</head>
+<body class="fondo-bosque">
+    <!-- PANTALLA DE CARGA -->
+    <div id="pantalla-carga">
+        <span class="texto-carga">CARGANDO...</span>
+    </div>
+
+    <div class="pantalla-juego">
+        
+        <!-- BARRA SUPERIOR UNIFICADA (HUD) -->
+        <header class="hud-unificado pixel-art-borde">
+            <!-- Izquierda: Botón volver y Datos del Jugador -->
+            <div class="hud-seccion hud-izquierda">
+                <button class="btn-pixel-pequeno" onclick="cambiarPagina('../../mapa.html')">Volver</button>
+                <div class="info-jugador">
+                    <span id="hud-personaje" class="texto-destacado">Personaje</span>
+                    <span id="hud-real" class="texto-claro">Jugador: ---</span>
+                </div>
+            </div>
+
+            <!-- Centro: Título del Mundo -->
+            <div class="hud-seccion hud-centro">
+                <h1 class="titulo-nivel">El Bosque de las Palabras</h1>
+            </div>
+
+            <!-- Derecha: Estadísticas del Mundo -->
+            <div class="hud-seccion hud-derecha">
+                <div class="estadistica" title="Monedas ganadas">
+                    <span id="monedas-nivel">0</span> 🪙
+                </div>
+                <div class="estadistica" title="Valoración promedio">
+                    <span id="estrellas-nivel">0.0</span> ⭐
+                </div>
+            </div>
+        </header>
+
+<!-- ÁREA DEL DESAFÍO (Dividida en paneles) -->
+        <main class="area-desafio">
+            
+            <!-- FILA SUPERIOR -->
+            <div class="fila-superior">
+                
+                <!-- 1. Cuadro Verde (Avatar Animado) -->
+                <div class="panel-avatar pixel-art-borde">
+                    <img src="../../miku.png" alt="Avatar Caminando" class="avatar-caminando">
+                </div>
+
+                <!-- 2. Cuadro Morado (Prólogo) -->
+                <div class="panel-prologo pixel-art-borde">
+                    <div class="contenido-prologo">
+                        <p>Después de mucho llegó a un bosque donde se escuchaban muchos susurros. Para poder encontrar el camino correcto a su siguiente desafío y no perderse en este gran bosque, debía escuchar con atención...</p>
+                        <button id="btn-iniciar-reto" class="btn-pixel-destacado">▷ Agudizar el oído y avanzar</button>
+                    </div>
+                </div>
+
+                <!-- 3. Cuadro Negro (Botón de Audio) -->
+                <div class="panel-audio pixel-art-borde">
+                    <button class="btn-icono-grande" id="btn-escuchar" aria-label="Escuchar palabra">
+                        <span class="icono-bocina">🔊</span>
+                        <span class="texto-audio">Reproducir<br>Palabra</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- FILA INFERIOR -->
+            <div class="fila-inferior">
+                
+                <!-- 4. Cuadro Rojo (Opciones Horizontales) -->
+                <div class="panel-opciones">
+                    <button class="btn-opcion">cavallo</button>
+                    <button class="btn-opcion">caballo</button>
+                    <button class="btn-opcion">cabalo</button>
+                </div>
+
+                <!-- 5. Cuadro Amarillo (Reloj / Contador) -->
+                <div class="panel-reloj pixel-art-borde">
+                    <span class="icono-reloj">⏱️</span>
+                    <span id="temporizador">00.00s</span>
+                </div>
+            </div>
+
+            <!-- Zona de Calificación (Oculta hasta acertar) -->
+            <div id="zona-calificacion" class="oculta pixel-art-borde">
+                <h2 class="mensaje-exito">¡Correcto!</h2>
+                <p class="recompensa-texto">Has ganado <span id="monedas-ganadas" class="texto-destacado">0</span> 🪙 por tu rapidez.</p>
+                
+                <!-- En tu zona de calificación, debajo de las monedas -->
+                <button id="btn-ver-significado" class="btn-pixel-destacado">Ver Significado</button>
+
+                <div class="caja-rating">
+                    <p class="instruccion-rating">¿Qué tan difícil te pareció esta palabra?</p>
+                    <div class="estrellas-rating">
+                        <button class="btn-estrella" data-valor="1">
+                            <span class="emoji">😴</span>
+                            <span class="texto-dificultad">muy fácil</span>
+                        </button>
+                        <button class="btn-estrella" data-valor="2">
+                            <span class="emoji">🥱</span>
+                            <span class="texto-dificultad">fácil</span>
+                        </button>
+                        <button class="btn-estrella" data-valor="3">
+                            <span class="emoji">😊</span>
+                            <span class="texto-dificultad">bueno</span>
+                        </button>
+                        <button class="btn-estrella" data-valor="4">
+                            <span class="emoji">💀</span>
+                            <span class="texto-dificultad">difícil</span>
+                        </button>
+                        <button class="btn-estrella" data-valor="5">
+                            <span class="emoji">😈</span>
+                            <span class="texto-dificultad">muy difícil</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+<!-- Al final del documento, antes de los scripts -->
+<div id="modal-significado" class="modal-oculto">
+    <div class="caja-modal-significado">
+        <button id="btn-cerrar-significado" class="btn-cerrar-x">X</button>
+        <h2 id="sig-titulo" class="titulo-nivel">Palabra</h2>
+        <div class="contenido-sig">
+            <div class="marco-sig-img">
+                <img id="sig-img" src="" alt="Imagen Significado">
+            </div>
+            <p id="sig-texto">Significado aquí...</p>
+        </div>
+    </div>
+</div>
+
+    <!-- Scripts -->
+    <script src="mundo1.js"></script>
+    <script src="../../transiciones.js"></script>
+</body></html>

@@ -1,0 +1,370 @@
+/* =========================================
+   MUNDO 1: EL BOSQUE DE LAS PALABRAS
+   ========================================= */
+
+.fondo-bosque {
+    background-color: #1e3623;
+    background-image: 
+        linear-gradient(rgba(0,0,0,0.3) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(0,0,0,0.3) 2px, transparent 2px);
+    background-size: 40px 40px;
+    margin: 0;
+    font-family: 'Lexend', sans-serif;
+}
+
+/* --- Contenedor general expandido --- */
+.pantalla-juego {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Quita el space-between para evitar el hueco gigante */
+    min-height: 100vh;
+    padding: 2vh 2vw; 
+    box-sizing: border-box;
+    gap: 30px; /* Da un respiro fijo entre el HUD y el juego */
+}
+
+/* --- HUD Superior más alto y legible (Ajuste +10px) --- */
+.hud-unificado {
+    width: 100%;
+    max-width: 100%;
+    background-color: #5c3a21;
+    border: 5px solid #3e2723; /* Borde intermedio */
+    padding: 20px 30px; /* Un poco más ajustado */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 6px 6px 0px rgba(0,0,0,0.5); 
+    color: #fdf5e6;
+    font-family: 'Press Start 2P', cursive;
+    box-sizing: border-box;
+}
+
+.hud-seccion {
+    display: flex;
+    align-items: center;
+    gap: 20px; /* Separación más natural */
+    flex: 1; 
+}
+
+.hud-izquierda { justify-content: flex-start; }
+.hud-centro { justify-content: center; text-align: center; }
+.hud-derecha { justify-content: flex-end; gap: 25px; }
+
+/* Botón "Volver" equilibrado */
+.hud-izquierda button {
+    font-size: 1rem;
+    padding: 10px 15px;
+    border-width: 4px;
+}
+
+/* Textos del jugador (+10px aproximadamente) */
+.info-jugador { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+.texto-destacado { color: #fca048; font-size: 1.4rem; } 
+.texto-claro { color: #e0e0e0; font-size: 1rem; } 
+
+/* Título central ajustado */
+.titulo-nivel {
+    margin: 0;
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem); 
+    color: #fdf5e6;
+    line-height: 1.4;
+}
+
+/* Cajas de Monedas y Dificultad equilibradas */
+.estadistica {
+    font-size: 1.5rem; 
+    background-color: #3e2723;
+    padding: 10px 18px; /* Cajas menos gruesas pero cómodas */
+    border: 4px solid #2c1a0e;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px; 
+}
+
+/* --- Área de Desafío (Contenedor Principal) --- */
+.area-desafio {
+    width: 100%;
+    max-width: 100%; 
+    display: flex;
+    flex-direction: column;
+    gap: 20px; 
+    margin-top: auto;    /* Empuja el contenido hacia el centro vertical */
+    margin-bottom: auto; /* Empuja el contenido hacia el centro vertical */
+}
+
+/* --- FILA SUPERIOR --- */
+.fila-superior {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+    flex: 1.2; 
+    align-items: stretch; 
+}
+
+/* 1. Marco del Avatar */
+.panel-avatar {
+    flex: 0 0 180px; 
+    background-color: #71a932;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    border: 4px solid #3e2723;
+    box-sizing: border-box;
+}
+
+.avatar-caminando {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; 
+    image-rendering: pixelated;
+    animation: caminar 0.6s infinite alternate ease-in-out;
+}
+
+@keyframes caminar {
+    0% { transform: translateY(0) rotate(-5deg); }
+    100% { transform: translateY(-8px) rotate(5deg); }
+}
+
+/* 2. Panel Prólogo */
+.panel-prologo {
+    flex: 2; 
+    background-color: #fdf5e6;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    border: 4px solid #3e2723;
+}
+
+.contenido-prologo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    text-align: center;
+    width: 100%;
+}
+
+.panel-prologo p {
+    font-family: 'Lexend', sans-serif;
+    font-size: clamp(1.1rem, 1.8vw, 1.4rem); 
+    line-height: 1.6;
+    color: #111;
+    margin: 0;
+    font-weight: bold;
+}
+
+.btn-pixel-destacado {
+    background-color: #3e2723;
+    color: #fca048;
+    border: 2px solid #2c1a0e;
+    padding: 10px 20px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: transform 0.2s, color 0.2s;
+    margin-top: 10px;
+    animation: saltito 1s infinite alternate;
+}
+
+.btn-pixel-destacado:hover {
+    transform: scale(1.05);
+    color: #fdf5e6;
+    animation: none;
+}
+
+/* 3. Panel Audio */
+.panel-audio {
+    flex: 0 0 220px;
+    background-color: #1a1c29;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    border: 4px solid #3e2723;
+}
+
+.btn-icono-grande {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.2s;
+}
+
+.btn-icono-grande:hover { transform: scale(1.1); }
+.icono-bocina { font-size: 4rem; filter: drop-shadow(2px 2px 0px #000); }
+.texto-audio { 
+    font-family: 'Press Start 2P', cursive; 
+    color: #fca048; 
+    font-size: 0.75rem; 
+    text-align: center; 
+    line-height: 1.5; 
+}
+
+/* --- FILA INFERIOR --- */
+.fila-inferior {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+    flex: 1; 
+    align-items: stretch;
+}
+
+/* Bloqueo inicial */
+.bloqueado {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* 4. Panel Opciones */
+.panel-opciones {
+    flex: 1;
+    display: flex;
+    gap: 20px;
+}
+
+.btn-opcion {
+    flex: 1;
+    padding: 25px 10px; 
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    background-color: #ffffff;
+    color: #111111;
+    border: 4px solid #8b5a2b;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Lexend', sans-serif;
+    font-weight: bold;
+    box-shadow: 6px 6px 0px #3e2723;
+    transition: transform 0.1s, background-color 0.2s;
+}
+
+.btn-opcion:hover {
+    background-color: #fca048;
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px #3e2723;
+}
+
+/* 5. Panel Reloj */
+.panel-reloj {
+    flex: 0 0 220px;
+    background-color: #e0a030;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    font-family: 'Press Start 2P', cursive;
+    color: #2c1a0e;
+    font-size: 1.4rem;
+    border: 4px solid #3e2723;
+    box-shadow: inset -4px -4px 0px rgba(0,0,0,0.2);
+}
+
+.icono-reloj { font-size: 1.5rem; }
+
+/* --- ZONA DE CALIFICACIÓN (EMOJIS) --- */
+.oculta { display: none !important; }
+
+#zona-calificacion {
+    background-color: #fdf5e6;
+    border: 4px solid #3e2723;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 8px 8px 0px rgba(0,0,0,0.5);
+}
+
+.mensaje-exito {
+    font-family: 'Press Start 2P', cursive;
+    color: #2ecc71;
+    margin-bottom: 10px;
+}
+
+.recompensa-texto {
+    font-size: 1.2rem;
+    color: #2c1a0e;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.caja-rating {
+    background-color: #e6dac3;
+    padding: 20px;
+    border: 2px dashed #8b5a2b;
+    border-radius: 8px;
+}
+
+.instruccion-rating {
+    font-size: 1.2rem;
+    color: #5c3a21;
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.estrellas-rating {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn-estrella {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    filter: grayscale(100%) opacity(0.6);
+    transition: transform 0.1s, filter 0.2s, opacity 0.2s;
+}
+
+.btn-estrella:hover,
+.btn-estrella.activa {
+    filter: grayscale(0%) opacity(1);
+    transform: scale(1.1);
+}
+
+.emoji { font-size: 2.5rem; }
+
+.texto-dificultad {
+    font-family: 'Lexend', sans-serif;
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #5c3a21;
+}
+
+.modal-oculto { display: none !important; }
+
+#modal-significado {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background-color: rgba(0,0,0,0.8);
+    display: flex; justify-content: center; align-items: center; z-index: 1000;
+}
+
+.caja-modal-significado {
+    background-color: #fdf5e6; border: 6px solid #3e2723; padding: 20px;
+    width: 80%; max-width: 600px; position: relative; display: flex; flex-direction: column; gap: 15px;
+}
+
+.btn-cerrar-x {
+    position: absolute; top: 10px; right: 10px;
+    background: transparent; color: #e74c3c; border: none; font-size: 2rem; cursor: pointer;
+}
+
+.contenido-sig {
+    display: flex; gap: 20px; align-items: center;
+}
+
+.marco-sig-img {
+    flex: 0 0 150px; height: 150px; background-color: #e0e0e0; border: 4px solid #8b5a2b;
+    display: flex; justify-content: center; align-items: center;
+}
+
+.marco-sig-img img { width: 90%; height: 90%; object-fit: contain; image-rendering: pixelated; }
+
+#sig-texto { font-family: 'Lexend', sans-serif; font-size: 1.2rem; color: #3e2723; font-weight: bold; }

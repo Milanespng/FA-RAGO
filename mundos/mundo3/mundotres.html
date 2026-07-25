@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo 3 - Monasterio de Sílabas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="mundo3.css">
+</head>
+<body class="fondo-monasterio">
+    <!-- PANTALLA DE CARGA -->
+    <div id="pantalla-carga">
+        <span class="texto-carga">VIAJANDO AL MONASTERIO...</span>
+    </div>
+
+    <div class="pantalla-juego">
+        
+        <!-- BARRA SUPERIOR -->
+        <header class="hud-unificado pixel-art-borde">
+            <div class="hud-seccion hud-izquierda">
+                <button class="btn-pixel-pequeno" onclick="cambiarPagina('../../mapa.html')">Volver</button>
+                <div class="info-jugador">
+                    <span id="hud-personaje" class="texto-destacado">Personaje</span>
+                    <span id="hud-real" class="texto-claro">Jugador: ---</span>
+                </div>
+            </div>
+
+            <div class="hud-seccion hud-centro">
+                <h1 class="titulo-nivel">Monasterio de<br>Sílabas</h1>
+            </div>
+
+            <div class="hud-seccion hud-derecha">
+                <div class="estadistica" title="Monedas ganadas">
+                    <span id="monedas-nivel">0</span> 🪙
+                </div>
+                <div class="estadistica" title="Valoración promedio">
+                    <span id="estrellas-nivel">0.0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ÁREA DEL DESAFÍO -->
+        <main class="area-desafio">
+            
+            <div class="fila-superior">
+                
+                <!-- 1. Cuadro Avatar -->
+                <div class="panel-avatar pixel-art-borde">
+                    <img src="../../img/personajes/miku.png" alt="Avatar Caminando" class="avatar-caminando">
+                </div>
+
+                <!-- 2. Cuadro Prólogo -->
+                <div class="panel-prologo pixel-art-borde">
+                    <div class="contenido-prologo">
+                        <p>Los monjes del monasterio han perdido el orden de las cosas. Observa la reliquia sagrada y ordena los pergaminos silábicos para revelar su verdadero nombre...</p>
+                        <button id="btn-iniciar-reto" class="btn-pixel-destacado">▷ Ordenar los pergaminos</button>
+                    </div>
+                </div>
+
+                <!-- 3. Cuadro Imagen y Construcción -->
+                <div class="panel-imagen pixel-art-borde">
+                    <div class="marco-img-silabas">
+                        <img id="img-referencia" src="" alt="Referencia">
+                    </div>
+                    <span id="texto-construccion" class="texto-palabra-construida">---</span>
+                </div>
+            </div>
+
+            <div class="fila-inferior bloqueado">
+                
+                <!-- 4. Cuadro Opciones (Sílabas Desordenadas) -->
+                <div class="panel-opciones">
+                    <!-- Los botones se generan desde el JS -->
+                </div>
+
+                <!-- 5. Cuadro Reloj -->
+                <div class="panel-reloj pixel-art-borde">
+                    <span class="icono-reloj">⏱️</span>
+                    <span id="temporizador">00.00s</span>
+                </div>
+            </div>
+
+            <!-- Zona de Calificación -->
+            <div id="zona-calificacion" class="oculta pixel-art-borde">
+                <h2 class="mensaje-exito">¡Palabra Forjada!</h2>
+                <p class="recompensa-texto">Has ganado <span id="monedas-ganadas" class="texto-destacado">0</span> 🪙 por tu rapidez.</p>
+                
+                <button id="btn-ver-significado" class="btn-pixel-destacado">Ver Significado</button>
+
+                <div class="caja-rating">
+                    <p class="instruccion-rating">¿Qué tan difícil te pareció esta palabra?</p>
+                    <div class="estrellas-rating">
+                        <button class="btn-estrella" data-valor="1"><span class="emoji">😴</span><span class="texto-dificultad">muy fácil</span></button>
+                        <button class="btn-estrella" data-valor="2"><span class="emoji">🥱</span><span class="texto-dificultad">fácil</span></button>
+                        <button class="btn-estrella" data-valor="3"><span class="emoji">😊</span><span class="texto-dificultad">bueno</span></button>
+                        <button class="btn-estrella" data-valor="4"><span class="emoji">💀</span><span class="texto-dificultad">difícil</span></button>
+                        <button class="btn-estrella" data-valor="5"><span class="emoji">😈</span><span class="texto-dificultad">muy difícil</span></button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de Significado -->
+    <div id="modal-significado" class="modal-oculto">
+        <div class="caja-modal-significado">
+            <button id="btn-cerrar-significado" class="btn-cerrar-x">X</button>
+            <h2 id="sig-titulo" class="titulo-nivel">Palabra</h2>
+            <div class="contenido-sig">
+                <div class="marco-sig-img">
+                    <img id="sig-img" src="" alt="Imagen Significado">
+                </div>
+                <p id="sig-texto">Significado aquí...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../../transiciones.js"></script>
+    <script src="mundo3.js"></script>
+</body>
+</html>
